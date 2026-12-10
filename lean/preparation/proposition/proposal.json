@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the annealed Potts model at zero external field, let $q>2$ be real and let $f$ be a probability density of positive vertex weights.",
+      "id": "model-and-quantifiers",
+      "lean_fragment": "∀ (q : ℝ), 2 < q → ∀ f : ℝ → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend $f$ to $\\mathbb{R}$ by zero for $w\\leq 0$. The extension is Lebesgue integrable and nonnegative, has mass $1$,",
+      "id": "density",
+      "lean_fragment": "Integrable f →\n    (∀ w, 0 ≤ f w) →\n    (∀ w, w ≤ 0 → f w = 0) →\n    (∫ w, f w) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu_n=\\int_0^\\infty w^n f(w)\\,dw",
+      "id": "moments",
+      "lean_fragment": "noncomputable def JanssenAnnealedPotts.moment (f : ℝ → ℝ) (n : ℕ) : ℝ :=\n  ∫ w, w ^ n * f w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $w\\mapsto w^4 f(w)$ is integrable.",
+      "id": "fourth-moment",
+      "lean_fragment": "Integrable (fun w => w ^ 4 * f w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\nw\\,\\frac{e^{tw}-1}{e^{tw}+q-1}\\,f(w)\\,dw,",
+      "id": "order-parameter",
+      "lean_fragment": "noncomputable def JanssenAnnealedPotts.F0 (f : ℝ → ℝ) (q t : ℝ) : ℝ :=\n  (∫ w, w * ((Real.exp (t * w) - 1) / (Real.exp (t * w) + q - 1)) * f w) /\n    JanssenAnnealedPotts.moment f 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\n\\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right)f(w)\\,dw\n-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.",
+      "id": "criticality-function",
+      "lean_fragment": "noncomputable def JanssenAnnealedPotts.K (f : ℝ → ℝ) (q t : ℝ) : ℝ :=\n  (∫ w, Real.log ((Real.exp (t * w) + q - 1) / q) * f w) /\n    JanssenAnnealedPotts.moment f 1 -\n    (q - 1) / (2 * q) * t * JanssenAnnealedPotts.F0 f q t - t / q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The curvature condition requires an $s>0$ with $F_0''(t)>0$ for $0<t<s$ and $F_0''(t)<0$ for $t>s$.",
+      "id": "curvature",
+      "lean_fragment": "(∃ s : ℝ, 0 < s ∧\n      (∀ t, 0 < t → t < s → 0 < iteratedDeriv 2 (JanssenAnnealedPotts.F0 f q) t) ∧\n      (∀ t, s < t → iteratedDeriv 2 (JanssenAnnealedPotts.F0 f q) t < 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $K(t)=0$ has exactly one solution with $t>0$.",
+      "id": "positive-root",
+      "lean_fragment": "(∃! t : ℝ, 0 < t ∧ JanssenAnnealedPotts.K f q t = 0) →\n    ∀ t : ℝ, 0 < t → JanssenAnnealedPotts.K f q t = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2\\frac{\\mu_3}{\\mu_4}\\log(q-1)<t_c.",
+      "id": "lower-inequality",
+      "lean_fragment": "2 * (JanssenAnnealedPotts.moment f 3 / JanssenAnnealedPotts.moment f 4) *\n        Real.log (q - 1) < t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c449e92d6d528f7f6985dec9d74a5ec3f2cce055",
+  "reading": {
+    "en": {
+      "contribution": "This target states the left inequality of Eq. (86) for real q>2 and general positive-weight densities with finite fourth moment, the curvature condition and a unique positive root. The fixed TrureTuring declaration gives a counterexample in that scope.",
+      "credit": "A. J. E. M. Janssen proposed the general inequality in Section 6 of arXiv:2508.21409v3. TrureTuring contributors supplied the later refutation recorded as AnnealedPottsMomentBoundRefutation.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "A lower bound expressed through moments would constrain the critical parameter without solving K(t)=0. Equation (7) links this root to the critical inverse temperature.",
+      "statement": "For the annealed Potts model at zero external field, let $q>2$ be real and let $f$ be a probability density of positive vertex weights. For an integer $0\\leq n\\leq 4$ and $t\\geq 0$, define\n$$\n\\mu_n=\\int_0^\\infty w^n f(w)\\,dw,\\qquad\nF_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\nw\\,\\frac{e^{tw}-1}{e^{tw}+q-1}\\,f(w)\\,dw,\n$$\n$$\nK(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\n\\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right)f(w)\\,dw\n-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.\n$$\nAssume the curvature condition below and let $t_c$ be the unique positive zero of $K$. Does every such $q$ and $f$ satisfy the lower inequality in Eq. (86)?\n$$\n2\\frac{\\mu_3}{\\mu_4}\\log(q-1)<t_c.\n$$",
+      "title": "Janssen’s moment lower bound for the annealed Potts critical parameter"
+    },
+    "zh": {
+      "contribution": "目标取式 (86) 左侧的不等式，量化所有大于 2 的实数 q 和具有有限四阶矩、满足曲率条件及正零点唯一性的正权重密度。TrureTuring 的固定声明给出这一范围内的反例。",
+      "credit": "A. J. E. M. Janssen 在 arXiv:2508.21409v3 第 6 节提出该一般密度不等式。TrureTuring 贡献者给出后续否证，固定声明是提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 AnnealedPottsMomentBoundRefutation.result。",
+      "motivation": "若矩下界普遍成立，就能用权重分布的矩约束临界参数，省去求解 K 的零点。原文式 (7) 将该零点与临界逆温度联系起来。",
+      "statement": "考虑零外场下的退火 Potts 模型。令 $q>2$ 为实数，$f$ 为正顶点权重的概率密度。对整数 $0\\leq n\\leq 4$ 和 $t\\geq 0$，定义\n$$\n\\mu_n=\\int_0^\\infty w^n f(w)\\,dw,\\qquad\nF_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\nw\\,\\frac{e^{tw}-1}{e^{tw}+q-1}\\,f(w)\\,dw,\n$$\n$$\nK(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\n\\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right)f(w)\\,dw\n-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.\n$$\n假设下述曲率条件成立，并令 $t_c$ 为 $K$ 的唯一正零点。对所有这样的 $q$ 和 $f$，式 (86) 的左侧不等式是否成立？\n$$\n2\\frac{\\mu_3}{\\mu_4}\\log(q-1)<t_c.\n$$",
+      "title": "Janssen 关于退火 Potts 模型临界参数的矩下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034251-81E7-JanssenAnnealedPottsMomentLowerBound",
+  "review_scope": {
+    "boundary_cases": "Positive weights, q>2 and the fourth-moment condition give finite moments through order four and nonzero μ₁ and μ₄. The second derivative is positive at zero and vanishes at the sign-change point by continuity. The root sought is strictly positive.",
+    "correspondence": {
+      "conclusion": "Every admissible real q and density are asserted to satisfy 2(μ₃/μ₄) log(q−1) < t_c, where t_c is the unique positive zero of K.",
+      "correspondence": "The paper’s t_c is represented by arbitrary positive t with K(t)=0 under the uniqueness hypothesis. The Lean ratio, coefficient, natural logarithm and strict inequality give the formula in the frozen manuscript.",
+      "definitions": "Equation (87) gives the raw moments, and Eqs. (1) and (6) define F₀ and K. Zero extension represents positive-weight expectations by integrals over the real line.",
+      "hypotheses": "Each real q is greater than two. Each density is integrable, pointwise nonnegative, zero on nonpositive weights, normalized, and has finite fourth moment. The curvature signs and unique positive zero are explicit.",
+      "reviewer": "site-review-g-J8v_xK7pB7pJVQHoDXka_dxP2CAmnm2c8qQ4AsVfY",
+      "scope": "This target fixes the general-density lower inequality of Eq. (86). The right inequality of Eq. (86) and the Pareto-specific conjecture of Eq. (85) are independent source statements.",
+      "source_statement": "In arXiv:2508.21409v3, Section 6, p. 17, the paragraph starting “In fact, a limited numerical exploration” proposes the two inequalities in Eq. (86). This target records the strict left inequality in the scope stated in the frozen manuscript."
+    },
+    "dependencies": "The target imports Mathlib for real Lebesgue integrals, exponential, logarithm and iterated derivatives. The paper definitions come from Eqs. (1), (6), and (87), with the curvature and root conditions adjacent to Eqs. (1) and (6).",
+    "domains": "In Lean q, the weight, the evaluation parameter t and the curvature point s are real numbers. Moment order is natural, with orders zero through four used in the manuscript.",
+    "nonvacuity": "The recorded TrureTuring counterexample uses q=3 and a probability mixture of bounded uniform densities centered at weights 1 and 11. The fixed result supplies all moment, curvature and positive-root hypotheses.",
+    "preparer": "site-publication-c449e92d6d528f7f6985dec9d74a5ec3f2cce055",
+    "reviewer": "site-review-g-J8v_xK7pB7pJVQHoDXka_dxP2CAmnm2c8qQ4AsVfY",
+    "source_sha256": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4",
+    "target_digest": "047633fe60d6a9f9ee765e2a1d77e6492edec8a756e33e218d716cd2c4427d85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. J. E. M. Janssen"
+    ],
+    "locator": "§6, p. 17, the left inequality of Eq. (86) in the paragraph beginning “In fact, a limited numerical exploration,” and the moments in Eq. (87). See §1, pp. 2–3, Eqs. (1) and (6) and the accompanying curvature and positive-root conditions.",
+    "path": "README.md",
+    "prior_credit": "Janssen proposed the general lower inequality on the basis of limited numerical evidence in the cited preprint. TrureTuring’s fixed declaration refutes the universal inequality using q = 3 and a mixture of uniform densities on two intervals. The counterexample satisfies the curvature and positive-root uniqueness conditions.",
+    "revision": "c449e92d6d528f7f6985dec9d74a5ec3f2cce055",
+    "sha256": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4"
+  },
+  "source_digest": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4",
+  "sources": {
+    "README.md": {
+      "sha256": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\n/-- The moment of a weight density extended by zero to the real line. -/\nnoncomputable def JanssenAnnealedPotts.moment (f : ℝ → ℝ) (n : ℕ) : ℝ :=\n  ∫ w, w ^ n * f w\n\n/-- The order parameter in equation (1). -/\nnoncomputable def JanssenAnnealedPotts.F0 (f : ℝ → ℝ) (q t : ℝ) : ℝ :=\n  (∫ w, w * ((Real.exp (t * w) - 1) / (Real.exp (t * w) + q - 1)) * f w) /\n    JanssenAnnealedPotts.moment f 1\n\n/-- The criticality function in equation (6). -/\nnoncomputable def JanssenAnnealedPotts.K (f : ℝ → ℝ) (q t : ℝ) : ℝ :=\n  (∫ w, Real.log ((Real.exp (t * w) + q - 1) / q) * f w) /\n    JanssenAnnealedPotts.moment f 1 -\n    (q - 1) / (2 * q) * t * JanssenAnnealedPotts.F0 f q t - t / q\n\n/-- The proposed lower inequality of equation (86) in arXiv:2508.21409v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℝ), 2 < q → ∀ f : ℝ → ℝ,\n    Integrable f →\n    (∀ w, 0 ≤ f w) →\n    (∀ w, w ≤ 0 → f w = 0) →\n    (∫ w, f w) = 1 →\n    Integrable (fun w => w ^ 4 * f w) →\n    (∃ s : ℝ, 0 < s ∧\n      (∀ t, 0 < t → t < s → 0 < iteratedDeriv 2 (JanssenAnnealedPotts.F0 f q) t) ∧\n      (∀ t, s < t → iteratedDeriv 2 (JanssenAnnealedPotts.F0 f q) t < 0)) →\n    (∃! t : ℝ, 0 < t ∧ JanssenAnnealedPotts.K f q t = 0) →\n    ∀ t : ℝ, 0 < t → JanssenAnnealedPotts.K f q t = 0 →\n      2 * (JanssenAnnealedPotts.moment f 3 / JanssenAnnealedPotts.moment f 4) *\n        Real.log (q - 1) < t\n",
+    "state": "preparing",
+    "target_digest": "047633fe60d6a9f9ee765e2a1d77e6492edec8a756e33e218d716cd2c4427d85"
+  },
+  "target_id": "proposition"
+}

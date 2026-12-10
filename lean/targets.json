@@ -24,6 +24,30 @@
           "value": "若矩下界普遍成立，即可直接用权重分布的矩约束 $t_c$，无需先求解 $K(t)=0$。在退火模型中，该零点通过 $\\beta_c=\\log(1+t_c/F_0(t_c))$ 决定临界逆温度。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive weights, q>2 and the fourth-moment condition give finite moments through order four and nonzero μ₁ and μ₄. The second derivative is positive at zero and vanishes at the sign-change point by continuity. The root sought is strictly positive.",
+        "correspondence": {
+          "conclusion": "Every admissible real q and density are asserted to satisfy 2(μ₃/μ₄) log(q−1) < t_c, where t_c is the unique positive zero of K.",
+          "correspondence": "The paper’s t_c is represented by arbitrary positive t with K(t)=0 under the uniqueness hypothesis. The Lean ratio, coefficient, natural logarithm and strict inequality give the formula in the frozen manuscript.",
+          "definitions": "Equation (87) gives the raw moments, and Eqs. (1) and (6) define F₀ and K. Zero extension represents positive-weight expectations by integrals over the real line.",
+          "hypotheses": "Each real q is greater than two. Each density is integrable, pointwise nonnegative, zero on nonpositive weights, normalized, and has finite fourth moment. The curvature signs and unique positive zero are explicit.",
+          "reviewer": "site-review-g-J8v_xK7pB7pJVQHoDXka_dxP2CAmnm2c8qQ4AsVfY",
+          "scope": "This target fixes the general-density lower inequality of Eq. (86). The right inequality of Eq. (86) and the Pareto-specific conjecture of Eq. (85) are independent source statements.",
+          "source_statement": "In arXiv:2508.21409v3, Section 6, p. 17, the paragraph starting “In fact, a limited numerical exploration” proposes the two inequalities in Eq. (86). This target records the strict left inequality in the scope stated in the frozen manuscript."
+        },
+        "dependencies": "The target imports Mathlib for real Lebesgue integrals, exponential, logarithm and iterated derivatives. The paper definitions come from Eqs. (1), (6), and (87), with the curvature and root conditions adjacent to Eqs. (1) and (6).",
+        "domains": "In Lean q, the weight, the evaluation parameter t and the curvature point s are real numbers. Moment order is natural, with orders zero through four used in the manuscript.",
+        "evidence": {
+          "audit_sha256": "51a994b42b02a60f0ec75d2a228393671c1da297a76b25ff916d7e268591b149",
+          "owner_pull_request": 1,
+          "proposal_sha256": "711d9faacfc03023fb302be3e3428c22e70732a7a995d26d32aa5617eaad9cf7"
+        },
+        "nonvacuity": "The recorded TrureTuring counterexample uses q=3 and a probability mixture of bounded uniform densities centered at weights 1 and 11. The fixed result supplies all moment, curvature and positive-root hypotheses.",
+        "preparer": "site-publication-c449e92d6d528f7f6985dec9d74a5ec3f2cce055",
+        "reviewer": "site-review-g-J8v_xK7pB7pJVQHoDXka_dxP2CAmnm2c8qQ4AsVfY",
+        "source_sha256": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4",
+        "target_digest": "047633fe60d6a9f9ee765e2a1d77e6492edec8a756e33e218d716cd2c4427d85"
+      },
       "source": {
         "authors": [
           "A. J. E. M. Janssen"
@@ -34,7 +58,7 @@
         "revision": "c449e92d6d528f7f6985dec9d74a5ec3f2cce055",
         "sha256": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "047633fe60d6a9f9ee765e2a1d77e6492edec8a756e33e218d716cd2c4427d85"
     }
   }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint q=2 lies outside the claimed range. In the positive-weight density model the singleton at weight zero carries no mass.",
+      "clause": "model-and-quantifiers",
+      "conclusion": "The displayed definitions fix the zero-field model, and the proposition asks whether all admissible pairs satisfy the same strict lower bound.",
+      "definitions": "The variable f represents the density of the positive vertex weight W. Lean represents it as a real-valued function on the real line.",
+      "dependencies": "Equation (86) gives q>2. Equations (1) and (6) in Section 1 specify the order and criticality functions at zero external field.",
+      "hypotheses": "Section 1 fixes zero external field and assumes a finite second moment. The frozen fourth-moment condition implies the second-moment condition.",
+      "nonvacuity": "The fixed source for the later disproof supplies a positive-weight density in this domain at q=3 with the required curvature and root conditions.",
+      "quantifiers": "The claim ranges over every real q greater than two and every positive-weight density satisfying the subsequent hypotheses.",
+      "scope_and_credit": "The target follows Janssen’s general-density suggestion on the q range in Eq. (86), as made explicit by TrureTuring issue 18836.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density can be set to zero at w=0 without changing its integrals. A probability density expressed almost everywhere admits a pointwise nonnegative representative.",
+      "clause": "density",
+      "conclusion": "These conditions ensure the expectations in the frozen definitions are taken with respect to the stipulated probability law.",
+      "definitions": "Lean uses Lebesgue volume on the real line. Zero extension represents the paper’s integrals of the density on the positive half-line.",
+      "dependencies": "Section 6 describes f_W as a probability density and uses the positive half-line integral in Eq. (87). Zero extension gives the corresponding whole-line integrals.",
+      "hypotheses": "A probability density in Eq. (87) is nonnegative, measurable and normalized. Lean includes both Lebesgue integrability and total mass one explicitly.",
+      "nonvacuity": "The upstream example consists of two bounded intervals wholly in the positive half-line and its weighted mixture has total mass one.",
+      "quantifiers": "For each f, pointwise nonnegativity is required at every real weight and vanishing is required at each nonpositive weight.",
+      "scope_and_credit": "The density formulation follows Janssen’s suggested extension to other probability densities and permits every positive-weight density with the stipulated conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth moment equals one. The first and fourth moments are strictly positive because the probability law has mass one on positive weights.",
+      "clause": "moments",
+      "conclusion": "The moment definition supplies μ₁ to the two normalized functions and μ₃ and μ₄ to the lower inequality.",
+      "definitions": "The integrand is the nth power of the weight multiplied by the probability density. The raw moment is the integral of this product.",
+      "dependencies": "Equation (87) defines the raw moments and Eq. (86) uses μ₃/μ₄. The separate Integrable hypothesis on w⁴ f(w) gives the scope where both moments are finite.",
+      "hypotheses": "The frozen assumption requires integrability of the fourth-power integrand. Together with integrability of f it bounds all lower moments by integrating (1+w⁴)f on positive weights.",
+      "nonvacuity": "The bounded intervals in the recorded counterexample give a finite fourth moment and finite moments of every required lower order.",
+      "quantifiers": "The Lean moment definition accepts any natural order. Orders zero through four cover the conditions and quantities used in the frozen question.",
+      "scope_and_credit": "The finite-fourth-moment scope makes the numerical density suggestion precise as in TrureTuring issue 18836.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integrand vanishes on nonpositive weights. On the positive half-line, wʲ≤1+w⁴ for natural j≤4 gives all lower-order integrability.",
+      "clause": "fourth-moment",
+      "conclusion": "This assumption supplies the finite fourth moment occurring in the denominator and ensures the second moment required in Section 1 is finite.",
+      "definitions": "The fourth-power integrand is the weight raised to the fourth power times f, using the same density and measure as the lower moments.",
+      "dependencies": "The required fourth moment comes from the denominator in the left inequality of Eq. (86) and its definition in Eq. (87).",
+      "hypotheses": "Integrability of this product is the finite-fourth-moment assumption for the nonnegative law.",
+      "nonvacuity": "The archived density is supported on bounded intervals, and the upstream result invokes density_fourth_integrable for that density.",
+      "quantifiers": "The integrability condition is imposed on each density f in the universal assertion.",
+      "scope_and_credit": "The archive and issue 18836 specify a finite fourth moment when fixing the scope of Janssen’s general-density suggestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the numerator vanishes. The denominator is strictly positive for q>2, and μ₁ is positive by the mass and support conditions.",
+      "clause": "order-parameter",
+      "conclusion": "The Lean definition is the density form of Eq. (1) and supplies the same F₀ to the curvature and criticality clauses.",
+      "definitions": "The numerator uses e^(tw)−1 and the denominator e^(tw)+q−1, with the factor w inside the integral and μ₁ dividing the integral.",
+      "dependencies": "Equation (1) in Section 1 specifies the exponential kernel and normalization by E[W], which Eq. (87) identifies with μ₁.",
+      "hypotheses": "For nonnegative t and positive weights the quotient lies between zero and one. The finite first moment bounds the resulting integrand.",
+      "nonvacuity": "The same kernel and μ₁ normalization occur at q=3 in the fixed upstream definition used by the disproof.",
+      "quantifiers": "The paper uses the order function at every t≥0 for each admissible pair. Lean defines it on the real line for ordinary differentiation.",
+      "scope_and_credit": "This is the annealed Potts order parameter used by Janssen in the zero-field formulation, with ordinary real differentiation in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the log argument is one and the linear terms vanish. The positive-root clause considers strictly positive t.",
+      "clause": "criticality-function",
+      "conclusion": "The density formulation in Lean gives the function in Eq. (6), which the paper obtains by eliminating γ using the stationarity condition.",
+      "definitions": "The first term is the integral of the log of the quotient by q divided by μ₁. The terms (q−1)tF₀(t)/(2q) and t/q are both subtracted.",
+      "dependencies": "Equation (6) uses the F₀ of Eq. (1) and E[W]=μ₁ from Eq. (87). Lean uses Real.log for the paper’s natural logarithm.",
+      "hypotheses": "For w,t≥0 and q>2 the log argument lies between 1 and e^(tw), so the first moment guarantees integrability of the log term.",
+      "nonvacuity": "The upstream definition uses this same function for its admissible density and the fixed result supplies a strictly positive zero.",
+      "quantifiers": "The function K is defined for each density and q in the hypothesis. The paper uses t≥0, and the target applies the root condition at t>0.",
+      "scope_and_credit": "Janssen gives the representation in Section 1 and identifies the critical inverse temperature theorem in the paper’s reference [1].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the kernel gives F₀″(0)=(q−2)μ₃/(q²μ₁)>0. The strict interval signs and continuity give F₀″(s)=0 as required in the paper.",
+      "clause": "curvature",
+      "conclusion": "Strict positivity before s and strict negativity after s express the single sign change. Continuity gives zero at s and the signs make it the unique positive zero of F₀″.",
+      "definitions": "The curvature is the second derivative of the exact F₀ of Eq. (1). The paper calls the inflection point t∗, denoted by s in the frozen target.",
+      "dependencies": "The signs and endpoint values are in the paragraph immediately following Eq. (1) on p. 2. The endpoint values follow from the kernel and finite moments.",
+      "hypotheses": "The fourth moment supplies the first three finite moments. The ratio kernel and its first two derivatives are bounded for fixed q>2, so differentiation under the integral gives a continuous second derivative.",
+      "nonvacuity": "The fixed result invokes density_curvature at q=3, supplying the exact existential sign condition for the counterexample.",
+      "quantifiers": "For each allowed q and f there is a real s>0 such that both strict sign conditions hold for every t in the respective intervals.",
+      "scope_and_credit": "The curvature condition comes from Janssen’s Section 1 and applies to the general positive-weight densities admitted in this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity predicate excludes the zero K(0)=0 from the root set used in the conclusion.",
+      "clause": "positive-root",
+      "conclusion": "Under existence and uniqueness, imposing the bound on every positive zero is equivalent to imposing it on the distinguished critical parameter t_c.",
+      "definitions": "The positive solution is t_c in the manuscript. The K evaluated there is the function in Eq. (6) for the same q and density.",
+      "dependencies": "The text following Eq. (6) states that t_c is the unique t>0 such that K(t)=0, citing the paper’s reference [1], Theorem 1.14.",
+      "hypotheses": "The paper gives uniqueness in the setting of the curvature assumption. The frozen formulation makes this characterization explicit as an admissibility condition.",
+      "nonvacuity": "The fixed result invokes density_unique_zero and a strictly positive root with K(t)=0, so the target is exercised on an actual admissible root.",
+      "quantifiers": "The target assumes existence and uniqueness of a real t that is strictly positive and satisfies K(t)=0, then quantifies over every such t.",
+      "scope_and_credit": "The characterization follows Janssen’s Section 1 and TrureTuring issue 18836, where it is made explicit in the fixed formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithm has an argument greater than one and μ₄ is positive. Equality is sufficient to violate the strict inequality.",
+      "clause": "lower-inequality",
+      "conclusion": "The target asserts the strict lower inequality from Eq. (86). The fixed upstream result negates the complete universal proposition with an admissible counterexample.",
+      "definitions": "The left side is twice the raw third-to-fourth moment ratio times the natural logarithm of q−1. The comparison is with the root of the exact K.",
+      "dependencies": "The left inequality of Eq. (86) on p. 17 provides the factors and strict comparison, and Eq. (87) defines the two moments.",
+      "hypotheses": "The hypotheses are the probability-density and finite-moment conditions, the single curvature change and the existence and uniqueness of the positive root.",
+      "nonvacuity": "The upstream result supplies q=3 and a density together with all hypotheses and a positive zero at which the proposed inequality fails.",
+      "quantifiers": "The inequality is required for every real q>2, each admissible density and the unique positive zero belonging to that pair.",
+      "scope_and_credit": "Janssen proposed the inequality from limited numerical evidence in v3. The later formal refutation is credited to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "711d9faacfc03023fb302be3e3428c22e70732a7a995d26d32aa5617eaad9cf7",
+  "repository": "lean4human/L4H-20261210-034251-81E7-JanssenAnnealedPottsMomentLowerBound",
+  "reviewer_operation": "site-review-g-J8v_xK7pB7pJVQHoDXka_dxP2CAmnm2c8qQ4AsVfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the complete selected left inequality in Eq. (86), its universal variables, the density and moment conditions, the definitions of F₀ and K, the curvature hypothesis and the distinguished positive zero. The fourth moment ensures the second moment and all lower-order integrals used. Positivity at zero and vanishing at the inflection point follow from the kernel and continuity, so the open-interval inequalities encode the full curvature condition. Each clause is anchored to the frozen README and Target.lean and checked against the corresponding paper location.",
+  "source_digest": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4",
+  "target_id": "proposition"
+}
