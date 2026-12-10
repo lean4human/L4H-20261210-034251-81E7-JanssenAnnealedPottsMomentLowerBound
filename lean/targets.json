@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034251-81E7-JanssenAnnealedPottsMomentLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the annealed Potts model at zero external field, let $q>2$ be real and let $f$ be a probability density of positive vertex weights. For an integer $0\\leq n\\leq 4$ and $t\\geq 0$, define\n$$\n\\mu_n=\\int_0^\\infty w^n f(w)\\,dw,\\qquad\nF_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\nw\\,\\frac{e^{tw}-1}{e^{tw}+q-1}\\,f(w)\\,dw,\n$$\n$$\nK(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\n\\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right)f(w)\\,dw\n-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.\n$$\nAssume the curvature condition below and let $t_c$ be the unique positive zero of $K$. Does every such $q$ and $f$ satisfy the lower inequality in Eq. (86)?\n$$\n2\\frac{\\mu_3}{\\mu_4}\\log(q-1)<t_c.\n$$",
+          "title": "Janssen’s moment lower bound for the annealed Potts critical parameter",
+          "value": "A universal lower bound by moments would constrain $t_c$ without solving $K(t)=0$. In the annealed model this root determines the critical inverse temperature through $\\beta_c=\\log(1+t_c/F_0(t_c))$."
+        },
+        "zh": {
+          "statement": "考虑零外场下的退火 Potts 模型。令 $q>2$ 为实数，$f$ 为正顶点权重的概率密度。对整数 $0\\leq n\\leq 4$ 和 $t\\geq 0$，定义\n$$\n\\mu_n=\\int_0^\\infty w^n f(w)\\,dw,\\qquad\nF_0(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\nw\\,\\frac{e^{tw}-1}{e^{tw}+q-1}\\,f(w)\\,dw,\n$$\n$$\nK(t)=\\frac{1}{\\mu_1}\\int_0^\\infty\n\\log\\!\\left(\\frac{e^{tw}+q-1}{q}\\right)f(w)\\,dw\n-\\frac{q-1}{2q}\\,t F_0(t)-\\frac{t}{q}.\n$$\n假设下述曲率条件成立，并令 $t_c$ 为 $K$ 的唯一正零点。对所有这样的 $q$ 和 $f$，式 (86) 的左侧不等式是否成立？\n$$\n2\\frac{\\mu_3}{\\mu_4}\\log(q-1)<t_c.\n$$",
+          "title": "Janssen 关于退火 Potts 模型临界参数的矩下界",
+          "value": "若矩下界普遍成立，即可直接用权重分布的矩约束 $t_c$，无需先求解 $K(t)=0$。在退火模型中，该零点通过 $\\beta_c=\\log(1+t_c/F_0(t_c))$ 决定临界逆温度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. J. E. M. Janssen"
+        ],
+        "locator": "§6, p. 17, the left inequality of Eq. (86) in the paragraph beginning “In fact, a limited numerical exploration,” and the moments in Eq. (87). See §1, pp. 2–3, Eqs. (1) and (6) and the accompanying curvature and positive-root conditions.",
+        "path": "README.md",
+        "prior_credit": "Janssen proposed the general lower inequality on the basis of limited numerical evidence in the cited preprint. TrureTuring’s fixed declaration refutes the universal inequality using q = 3 and a mixture of uniform densities on two intervals. The counterexample satisfies the curvature and positive-root uniqueness conditions.",
+        "revision": "c449e92d6d528f7f6985dec9d74a5ec3f2cce055",
+        "sha256": "d63bd82ad4bff7b64e6a3fb537d1d4fa3d57136eca954b5e1a036fb3d526b7f4"
+      },
+      "state": "preparing",
+      "target_digest": "047633fe60d6a9f9ee765e2a1d77e6492edec8a756e33e218d716cd2c4427d85"
+    }
+  }
 }
